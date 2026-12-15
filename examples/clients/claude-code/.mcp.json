@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "streamtwice": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/streamtwice/dist/node/mcp.js"]
+    }
+  }
+}
