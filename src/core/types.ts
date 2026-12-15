@@ -88,3 +88,9 @@ export type TimelineEntry =
   | { t: number; source: "client"; kind: "connection-lost"; attempt: number; retry: boolean; reason: string }
   | { t: number; source: "client"; kind: "gave-up"; reason: string }
   | { t: number; source: "client"; kind: "finished"; status: ChatStatus };
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+
+/** A timeline entry before the recorder stamps its time. */
+export type TimelineRecord = DistributiveOmit<TimelineEntry, "t">;
+export type ClientTimelineRecord = Extract<TimelineRecord, { source: "client" }>;
