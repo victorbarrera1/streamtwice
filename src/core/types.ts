@@ -73,6 +73,8 @@ export interface ClientLogic {
   onConnectionLost(attempt: number): ConnectionLostDecision;
   /** Called when reconnecting is abandoned. */
   onGiveUp(reason: string): void;
+  /** Optional: the user pressed Retry after a recoverable error. */
+  onRetry?(): void;
   view(): ChatView;
 }
 

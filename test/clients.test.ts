@@ -77,6 +77,14 @@ describe("client variants", () => {
     expect(buggy.view()).toMatchObject({ loading: true, status: "streaming" });
   });
 
+  it("fixed client returns to loading when the user retries", () => {
+    const fixed = createFixedClient();
+    fixed.onGiveUp("refused");
+    fixed.onRetry?.();
+    expect(fixed.view()).toMatchObject({ loading: true, status: "streaming" });
+    expect(fixed.view().error).toBeUndefined();
+  });
+
   it("all variants stop reconnecting after three attempts", () => {
     for (const make of [createBuggyClient, createFixedClient, createTextDedupeClient]) {
       const logic = make();

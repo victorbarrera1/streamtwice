@@ -110,6 +110,11 @@ export const createFixedClient: ClientFactory = () => {
       view.status = "error";
       view.error = { message: `Connection lost (${reason}). Retry to load the rest of the answer.`, recoverable: true };
     },
+    onRetry() {
+      view.loading = true;
+      view.status = "streaming";
+      delete view.error;
+    },
     view: () => cloneView(view),
   };
   return logic;

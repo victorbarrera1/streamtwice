@@ -1,0 +1,11 @@
+:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+body { margin: 2rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+.chat { border: 1px solid #8884; border-radius: 12px; padding: 1rem; min-height: 12rem; }
+.chat header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.chat h2 { font-size: 1.1rem; margin: 0; }
+.counter strong { font-size: 1.4rem; }
+.msg { background: #8881; border-radius: 10px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; min-height: 1.2rem; white-space: pre-wrap; font-size: 1.3rem; }
+.loading { opacity: 0.7; font-style: italic; }
+.error { color: #c0392b; margin-top: 0.5rem; }
+.hint { opacity: 0.6; }
