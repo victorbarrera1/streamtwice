@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+*.log
+.DS_Store
+.env
+.env.*
+streamtwice-out/
+/tmp/

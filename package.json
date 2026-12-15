@@ -1,0 +1,56 @@
+{
+  "name": "streamtwice",
+  "version": "0.1.0",
+  "description": "Deterministic test bench that catches duplicated text and repeated side effects when a streaming (SSE) chat reconnects.",
+  "type": "module",
+  "license": "MIT",
+  "author": "victorbarrera1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victorbarrera1/streamtwice.git"
+  },
+  "keywords": [
+    "sse",
+    "server-sent-events",
+    "streaming",
+    "reconnect",
+    "idempotency",
+    "llm",
+    "chat",
+    "testing",
+    "mcp",
+    "playwright"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "streamtwice": "dist/node/cli.js",
+    "streamtwice-mcp": "dist/node/mcp.js"
+  },
+  "files": [
+    "dist",
+    "public",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:mcp": "node dist/scripts/test-mcp.js",
+    "demo": "node dist/scripts/demo.js",
+    "demo:browser": "node dist/scripts/demo.js --observer browser"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "^1.66.0",
+    "zod": "^4.6.7"
+  }
+}
