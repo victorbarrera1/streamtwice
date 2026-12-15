@@ -1,7 +1,7 @@
 {
   "name": "streamtwice",
   "version": "0.1.0",
-  "description": "Deterministic test bench that catches duplicated text and repeated side effects when a streaming (SSE) chat reconnects.",
+  "description": "Catch duplicated text and repeated side effects when a streaming (SSE) chat reconnects. Local, deterministic, CLI + MCP.",
   "type": "module",
   "license": "MIT",
   "author": "victorbarrera1",
@@ -13,13 +13,13 @@
     "sse",
     "server-sent-events",
     "streaming",
+    "chat",
     "reconnect",
     "idempotency",
-    "llm",
-    "chat",
     "testing",
+    "playwright",
     "mcp",
-    "playwright"
+    "last-event-id"
   ],
   "engines": {
     "node": ">=22.12"
@@ -32,8 +32,11 @@
     "dist",
     "public",
     "examples",
+    "docs",
     "README.md",
-    "LICENSE"
+    "README.es.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
