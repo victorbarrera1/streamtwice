@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "name": "reconnect",
+  "description": "The connection drops after \"Hola\". On reconnect the server ignores Last-Event-ID and repeats what was already sent.",
+  "events": [
+    {
+      "type": "message-start",
+      "id": "e1",
+      "messageId": "m1",
+      "role": "assistant"
+    },
+    {
+      "type": "delta",
+      "id": "e2",
+      "messageId": "m1",
+      "text": "Hola"
+    },
+    {
+      "type": "delta",
+      "id": "e3",
+      "messageId": "m1",
+      "text": " mundo"
+    },
+    {
+      "type": "action",
+      "id": "e4",
+      "actionId": "add-to-cart-1",
+      "kind": "increment"
+    },
+    {
+      "type": "message-end",
+      "id": "e5",
+      "messageId": "m1"
+    },
+    {
+      "type": "done",
+      "id": "e6"
+    }
+  ],
+  "fault": {
+    "mode": "replay",
+    "cutAfter": 2,
+    "replay": "all"
+  }
+}
