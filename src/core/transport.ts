@@ -1,8 +1,5 @@
 import { SseParser, frameToEvent } from "./sse.js";
-import type { ClientLogic, TimelineEntry } from "./types.js";
-
-type ClientEntry = Extract<TimelineEntry, { source: "client" }>;
-export type ClientRecord = ClientEntry extends infer E ? (E extends { t: number } ? Omit<E, "t"> : never) : never;
+import type { ClientLogic, ClientTimelineRecord } from "./types.js";
 
 export interface TransportOptions {
   /** Absolute URL of the SSE endpoint. */
@@ -13,7 +10,7 @@ export interface TransportOptions {
   fetchImpl?: typeof fetch;
   signal?: AbortSignal;
   onUpdate?: (logic: ClientLogic) => void;
-  record?: (entry: ClientRecord) => void;
+  record?: (entry: ClientTimelineRecord) => void;
 }
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
