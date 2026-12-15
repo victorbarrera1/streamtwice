@@ -23,6 +23,8 @@ export interface StreamServerOptions {
   /** Delay between streamed events. 0 keeps tests fast; the visual demo uses a few hundred ms. */
   eventDelayMs?: number;
   host?: string;
+  /** Port to listen on; 0 (default) picks a free one. */
+  port?: number;
   staticRoutes?: StaticRoute[];
   log?: (line: string) => void;
 }
@@ -170,7 +172,7 @@ export async function startStreamServer(options: StreamServerOptions = {}): Prom
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
-    server.listen(0, options.host ?? "127.0.0.1", () => resolve());
+    server.listen(options.port ?? 0, options.host ?? "127.0.0.1", () => resolve());
   });
   const { port, address } = server.address() as AddressInfo;
   const url = `http://${address}:${port}`;
