@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "two-replies-tool-call",
+  "description": "Two assistant replies; the second one books a slot (side effect). The connection drops right after the booking and the server rewinds one event on reconnect.",
+  "events": [
+    { "type": "message-start", "id": "a1", "messageId": "r1" },
+    { "type": "delta", "id": "a2", "messageId": "r1", "text": "Checking the calendar…" },
+    { "type": "message-end", "id": "a3", "messageId": "r1" },
+    { "type": "message-start", "id": "b1", "messageId": "r2" },
+    { "type": "delta", "id": "b2", "messageId": "r2", "text": "Booked Tuesday at 10." },
+    { "type": "action", "id": "b3", "actionId": "book-slot-42", "kind": "increment" },
+    { "type": "message-end", "id": "b4", "messageId": "r2" },
+    { "type": "done", "id": "z" }
+  ],
+  "fault": { "mode": "replay", "cutAfter": 6, "replay": 1 },
+  "timeoutMs": 4000
+}
