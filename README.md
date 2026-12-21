@@ -4,6 +4,8 @@
 
 [Español](README.es.md)
 
+![streamtwice demo in the terminal](docs/demo.gif)
+
 StreamTwice is a local, deterministic test bench for chat UIs that stream over Server-Sent Events (SSE).
 It plays a scripted conversation with numbered events, cuts the connection exactly where you ask,
 makes the server repeat events on reconnect the way many real servers do, and then judges each chat
