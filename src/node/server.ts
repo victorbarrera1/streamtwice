@@ -27,6 +27,12 @@ export interface StreamServerOptions {
   port?: number;
   staticRoutes?: StaticRoute[];
   log?: (line: string) => void;
+  /**
+   * Pause before a cut drops the connection, so the client can read the events already sent.
+   * A browser errors the response body as soon as the connection drops and discards what the
+   * page has not read yet, so the browser observer needs a longer pause than Node. Default 15.
+   */
+  cutGraceMs?: number;
 }
 
 export interface StreamServer {
@@ -62,6 +68,7 @@ async function readBody(req: IncomingMessage, limit = 64 * 1024): Promise<string
 export async function startStreamServer(options: StreamServerOptions = {}): Promise<StreamServer> {
   const runs = new Map<string, RunState>();
   const eventDelayMs = options.eventDelayMs ?? 0;
+  const cutGraceMs = options.cutGraceMs ?? 15;
   const log = options.log ?? (() => undefined);
   const sockets = new Set<import("node:net").Socket>();
 
@@ -113,8 +120,8 @@ export async function startStreamServer(options: StreamServerOptions = {}): Prom
       return;
     }
     if (cut) {
-      // Give the kernel a moment to hand the bytes over, then drop the TCP connection.
-      await sleep(15);
+      // Give the client a moment to read the bytes already sent, then drop the TCP connection.
+      await sleep(cutGraceMs);
       stamp(run, { source: "server", kind: "cut", connection, afterSeq: end });
       res.socket?.destroy();
       return;
