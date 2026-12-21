@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+![demo de streamtwice en la terminal](docs/demo.gif)
+
 StreamTwice es un banco de pruebas local y determinista para interfaces de chat que reciben la
 respuesta por Server-Sent Events (SSE). Reproduce una conversación guionada con eventos numerados,
 corta la conexión justo donde le pidas, hace que el servidor repita eventos al reconectar (como hacen
