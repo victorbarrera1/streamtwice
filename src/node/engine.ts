@@ -43,6 +43,8 @@ export interface RunCaseOptions {
 }
 
 export const DEFAULT_TIMEOUT_MS = 5_000;
+/** Pause before a cut when a real browser reads the stream (see StreamServerOptions.cutGraceMs). */
+export const BROWSER_CUT_GRACE_MS = 300;
 
 export function overallVerdict(verdicts: Verdict[]): Verdict {
   if (verdicts.includes("fail")) return "fail";
@@ -69,11 +71,16 @@ export async function runCase(options: RunCaseOptions): Promise<CaseResult> {
   const expected = computeExpected(scenario);
   const timeoutMs = scenario.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const ownServer = !options.server;
-  const server =
-    options.server ?? (await startStreamServer({ staticRoutes: [appRoute()], ...(options.log ? { log: options.log } : {}) }));
-  let observer: Observer | undefined;
   const observerName: ObserverName =
     typeof options.observer === "object" ? options.observer.name : (options.observer ?? "node");
+  const server =
+    options.server ??
+    (await startStreamServer({
+      staticRoutes: [appRoute()],
+      ...(observerName === "browser" ? { cutGraceMs: BROWSER_CUT_GRACE_MS } : {}),
+      ...(options.log ? { log: options.log } : {}),
+    }));
+  let observer: Observer | undefined;
   try {
     let setupError: string | undefined;
     try {

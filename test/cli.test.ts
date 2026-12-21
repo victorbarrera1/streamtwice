@@ -86,7 +86,7 @@ describe("streamtwice CLI", () => {
     const list = await run(["list", "--format", "json"]);
     expect(JSON.parse(list.out).scenarios).toHaveLength(7);
     expect((await run(["--help"])).out).toContain("Exit codes:");
-    expect((await run(["--version"])).out).toBe("0.1.0");
+    expect((await run(["--version"])).out).toBe("0.1.1");
     expect(JSON.parse((await run(["schema"])).out).type).toBe("object");
   });
 });
