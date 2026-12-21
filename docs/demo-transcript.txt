@@ -1,0 +1,10 @@
+$ streamtwice run --scenario reconnect --cut-after 2
+StreamTwice 0.1.0 · scenario "reconnect" (cut after event 2, server repeats everything) · observer node
+Expected: "Hola mundo" · 1 message(s) · 1 action(s) · status done
+
+✗ FAIL  buggy: "HolaHola mundo\n" · 2 message(s) · counter 1 (server 1) · loading false · 2 connection(s)
+        Visible text: expected "Hola mundo", got "HolaHola mundo\n"
+        Number of messages: expected 1, got 2
+✓ PASS  fixed: "Hola mundo" · 1 message(s) · counter 1 (server 1) · loading false · 2 connection(s)
+
+Result: FAIL (1 of 2 client(s) failed)
