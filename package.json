@@ -1,6 +1,6 @@
 {
   "name": "streamtwice",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Catch duplicated text and repeated side effects when a streaming (SSE) chat reconnects. Local, deterministic, CLI + MCP.",
   "type": "module",
   "license": "MIT",
